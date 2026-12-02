@@ -8,7 +8,6 @@
   <style>
     :root {
       --primary: #d90429;
-      --primary-dark: #a60320;
       --bg: #f4f6f9;
       --card: #ffffff;
       --text: #1e293b;
@@ -18,13 +17,12 @@
     }
 
     * { box-sizing: border-box; font-family: 'Kanit', sans-serif; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--text); padding: 16px; max-width: 480px; margin: 0 auto; }
+    body { background: var(--bg); color: var(--text); padding: 16px; max-width: 500px; margin: 0 auto; }
 
     header { text-align: center; margin-bottom: 16px; }
-    header h1 { font-size: 1.4rem; font-weight: 700; color: var(--text); }
+    header h1 { font-size: 1.4rem; font-weight: 700; }
     header p { font-size: 0.85rem; color: var(--muted); }
 
-    /* การ์ดคิวปัจจุบัน */
     .active-card {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       color: #fff;
@@ -33,7 +31,6 @@
       text-align: center;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
       margin-bottom: 20px;
-      position: relative;
     }
     .badge-now {
       background: var(--primary);
@@ -44,10 +41,9 @@
       border-radius: 99px;
       display: inline-block;
       margin-bottom: 10px;
-      letter-spacing: 0.5px;
     }
-    .current-name { font-size: 2.6rem; font-weight: 700; margin-bottom: 6px; line-height: 1.2; }
-    .current-stat { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 18px; }
+    .current-name { font-size: 2.5rem; font-weight: 700; margin-bottom: 6px; line-height: 1.2; }
+    .current-stat { font-size: 0.9rem; color: #cbd5e1; margin-bottom: 16px; }
 
     .note-input {
       width: 100%;
@@ -66,55 +62,65 @@
     button {
       border: none;
       border-radius: 12px;
-      font-size: 1.05rem;
       font-weight: 600;
-      padding: 14px;
       cursor: pointer;
       transition: transform 0.1s, opacity 0.2s;
     }
     button:active { transform: scale(0.97); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .btn-claim { background: var(--success); color: #fff; flex: 2; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35); }
-    .btn-skip { background: #334155; color: #e2e8f0; flex: 1; font-size: 0.95rem; }
+    .btn-claim { background: var(--success); color: #fff; flex: 2; padding: 14px; font-size: 1.05rem; }
+    .btn-skip { background: #334155; color: #e2e8f0; flex: 1; padding: 14px; font-size: 0.95rem; }
 
-    /* รายการคิวถัดไป */
     .section-title { font-size: 1rem; font-weight: 600; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
     .queue-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
     .queue-item {
       background: var(--card);
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.04);
     }
-    .queue-left { display: flex; align-items: center; gap: 12px; }
+    .queue-item.paused { opacity: 0.65; background: #f8fafc; border: 1px dashed #cbd5e1; }
+    .queue-left { display: flex; align-items: center; gap: 10px; }
     .order-num {
-      width: 32px; height: 32px;
+      width: 30px; height: 30px;
       border-radius: 50%;
       background: #e2e8f0;
       color: var(--text);
       font-weight: 700;
       display: flex; align-items: center; justify-content: center;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
-    .queue-item.first .order-num { background: var(--primary); color: #fff; }
-    .sales-name { font-size: 1.1rem; font-weight: 600; }
-    .sales-count { font-size: 0.85rem; color: var(--muted); background: #f1f5f9; padding: 4px 10px; border-radius: 8px; }
+    .queue-item.active-turn .order-num { background: var(--primary); color: #fff; }
+    .sales-name { font-size: 1.05rem; font-weight: 600; }
+    .status-pill { font-size: 0.72rem; padding: 2px 8px; border-radius: 99px; margin-left: 6px; font-weight: 600; }
+    .pill-paused { background: #fef3c7; color: #b45309; }
+    .pill-active-turn { background: #fee2e2; color: #b91c1c; }
 
-    /* ประวัติการรับคิว */
+    .queue-right { display: flex; align-items: center; gap: 8px; }
+    .sales-count { font-size: 0.82rem; color: var(--muted); background: #f1f5f9; padding: 4px 8px; border-radius: 8px; }
+    .btn-toggle {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-toggle.to-active { background: #dcfce7; color: #15803d; }
+
     .log-box { background: var(--card); border-radius: 14px; padding: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    .log-item { font-size: 0.85rem; padding: 8px 0; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; }
+    .log-item { font-size: 0.85rem; padding: 8px 0; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; gap: 8px; }
     .log-item:last-child { border-bottom: none; }
     .tag-claim { color: var(--success); font-weight: 600; }
     .tag-skip { color: var(--warning); font-weight: 600; }
+    .tag-pause { color: #b45309; font-weight: 600; }
 
     .footer-actions { text-align: center; margin-top: 20px; }
     .btn-reset { background: transparent; color: var(--muted); font-size: 0.8rem; text-decoration: underline; padding: 6px; }
 
-    /* Loading Overlay */
     .loading {
       position: fixed; inset: 0; background: rgba(255,255,255,0.8);
       display: none; align-items: center; justify-content: center;
@@ -131,7 +137,6 @@
     <p id="lastUpdate">กำลังโหลดข้อมูล...</p>
   </header>
 
-  <!-- การ์ดคิวปัจจุบัน -->
   <div class="active-card">
     <span class="badge-now">ถึงคิวรับลูกค้า</span>
     <div class="current-name" id="currentName">-</div>
@@ -145,14 +150,12 @@
     </div>
   </div>
 
-  <!-- ลำดับคิวทั้งหมด -->
   <div class="section-title">
     <span>ลำดับคิวทั้งหมด (1 → 4)</span>
     <button onclick="fetchQueue()" style="font-size:0.8rem; padding:4px 10px; background:#e2e8f0;">รีเฟรช</button>
   </div>
   <div class="queue-list" id="queueList"></div>
 
-  <!-- ประวัติล่าสุด -->
   <div class="section-title"><span>ประวัติล่าสุดวันนี้</span></div>
   <div class="log-box" id="logList">
     <div style="text-align:center; color:#94a3b8; font-size:0.85rem;">ยังไม่มีรายการ</div>
@@ -163,12 +166,9 @@
   </div>
 
   <script>
-    // *** นำ Web App URL จาก Google Apps Script มาวางตรงนี้ ***
     const API_URL = 'YOUR_APPS_SCRIPT_WEB_APP_URL';
-
     let isProcessing = false;
 
-    // โหลดข้อมูลครั้งแรกและอัปเดตอัตโนมัติทุก 10 วินาที
     window.onload = () => {
       fetchQueue();
       setInterval(() => {
@@ -182,8 +182,7 @@
         const res = await fetch(API_URL);
         const data = await res.json();
         renderUI(data);
-        const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        document.getElementById('lastUpdate').innerText = `อัปเดตล่าสุด: ${now}`;
+        updateClock();
       } catch (err) {
         console.error(err);
         document.getElementById('lastUpdate').innerText = 'เชื่อมต่อฐานข้อมูลไม่สำเร็จ';
@@ -192,7 +191,7 @@
       }
     }
 
-    async function handleAction(actionType) {
+    async function handleAction(actionType, salesId = '') {
       if (isProcessing) return;
       isProcessing = true;
       showLoading(true);
@@ -203,15 +202,14 @@
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
-          body: JSON.stringify({ action: actionType, note: note })
+          body: JSON.stringify({ action: actionType, salesId: salesId, note: note })
         });
         const result = await res.json();
 
         if (result.status === 'success') {
           document.getElementById('noteInput').value = '';
           renderUI(result.data);
-          const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          document.getElementById('lastUpdate').innerText = `อัปเดตล่าสุด: ${now}`;
+          updateClock();
         } else {
           alert('เกิดข้อผิดพลาด: ' + result.message);
         }
@@ -224,8 +222,17 @@
       }
     }
 
+    function toggleSalesStatus(salesId, currentStatus, salesName) {
+      const msg = currentStatus === 'active'
+        ? `ยืนยันให้ "${salesName}" พักคิว (ลา/หยุด) และย้ายไปต่อท้ายคิวใหม่หรือไม่? (ไม่นับยอดรับลูกค้า)`
+        : `ยืนยันให้ "${salesName}" กลับมาพร้อมรับคิวต่อท้ายแถวหรือไม่?`;
+      if (confirm(msg)) {
+        handleAction('toggle_status', salesId);
+      }
+    }
+
     function confirmReset() {
-      if (confirm('ยืนยันการรีเซ็ตจำนวนลูกค้าที่รับวันนี้ของทุกคนเป็น 0 ใช่หรือไม่?')) {
+      if (confirm('ยืนยันการรีเซ็ตยอดรับลูกค้าวันนี้ของทุกคนเป็น 0 และเปิดคิวใหม่ใช่หรือไม่?')) {
         handleAction('reset');
       }
     }
@@ -234,44 +241,75 @@
       const queue = data.queue || [];
       const logs = data.logs || [];
 
-      if (queue.length > 0) {
-        const first = queue[0];
-        document.getElementById('currentName').innerText = first.name;
-        document.getElementById('currentStat').innerText = `วันนี้รับไปแล้ว ${first.count} เคส`;
+      const activePerson = queue.find(p => p.status === 'active');
+      if (activePerson) {
+        document.getElementById('currentName').innerText = activePerson.name;
+        document.getElementById('currentStat').innerText = `วันนี้รับไปแล้ว ${activePerson.count} เคส`;
+        document.getElementById('btnClaim').disabled = false;
+        document.getElementById('btnSkip').disabled = false;
+      } else {
+        document.getElementById('currentName').innerText = 'พักคิวทั้งหมด';
+        document.getElementById('currentStat').innerText = 'ไม่มีเซลล์ที่พร้อมรับคิวในขณะนี้';
+        document.getElementById('btnClaim').disabled = true;
+        document.getElementById('btnSkip').disabled = true;
       }
 
-      // แสดงรายการคิว 1-4
       const listEl = document.getElementById('queueList');
-      listEl.innerHTML = queue.map((person, idx) => `
-        <div class="queue-item ${idx === 0 ? 'first' : ''}">
-          <div class="queue-left">
-            <div class="order-num">${person.order}</div>
-            <div class="sales-name">${person.name} ${idx === 0 ? '(คิวปัจจุบัน)' : ''}</div>
-          </div>
-          <div class="sales-count">รับแล้ว ${person.count} เคส</div>
-        </div>
-      `).join('');
+      listEl.innerHTML = queue.map((person) => {
+        const isPaused = person.status === 'paused';
+        const isCurrentTurn = activePerson && person.id === activePerson.id;
 
-      // แสดงประวัติล่าสุด
+        let pillHtml = '';
+        if (isPaused) {
+          pillHtml = `<span class="status-pill pill-paused">ลา/หยุด</span>`;
+        } else if (isCurrentTurn) {
+          pillHtml = `<span class="status-pill pill-active-turn">คิวปัจจุบัน</span>`;
+        }
+
+        const btnLabel = isPaused ? 'กลับเข้าคิว' : 'ลา/หยุด';
+        const btnClass = isPaused ? 'btn-toggle to-active' : 'btn-toggle';
+
+        return `
+          <div class="queue-item ${isPaused ? 'paused' : ''} ${isCurrentTurn ? 'active-turn' : ''}">
+            <div class="queue-left">
+              <div class="order-num">${person.order}</div>
+              <div class="sales-name">${person.name}${pillHtml}</div>
+            </div>
+            <div class="queue-right">
+              <div class="sales-count">รับแล้ว ${person.count} เคส</div>
+              <button class="${btnClass}" onclick="toggleSalesStatus('${person.id}', '${person.status}', '${person.name}')">${btnLabel}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
       const logEl = document.getElementById('logList');
       if (logs.length === 0) {
         logEl.innerHTML = '<div style="text-align:center; color:#94a3b8; font-size:0.85rem;">ยังไม่มีรายการ</div>';
       } else {
         logEl.innerHTML = logs.map(log => {
-          const badgeClass = log.action === 'รับลูกค้า' ? 'tag-claim' : 'tag-skip';
-          const timeOnly = log.time.split(' ')[1] || log.time;
+          let tagClass = 'tag-pause';
+          if (log.action === 'รับลูกค้า') tagClass = 'tag-claim';
+          else if (log.action === 'ข้ามคิว') tagClass = 'tag-skip';
+
+          const timeOnly = String(log.time).split(' ')[1] || log.time;
           return `
             <div class="log-item">
               <div>
-                <strong>${log.name}</strong> 
-                <span class="${badgeClass}">[${log.action}]</span>
+                <strong>${log.name}</strong>
+                <span class="${tagClass}">[${log.action}]</span>
                 ${log.note ? `<span style="color:#64748b;">- ${log.note}</span>` : ''}
               </div>
-              <div style="color:#94a3b8;">${timeOnly}</div>
+              <div style="color:#94a3b8; white-space:nowrap;">${timeOnly}</div>
             </div>
           `;
         }).join('');
       }
+    }
+
+    function updateClock() {
+      const now = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('lastUpdate').innerText = `อัปเดตล่าสุด: ${now}`;
     }
 
     function showLoading(show) {
@@ -281,6 +319,7 @@
     function setButtonsDisabled(disabled) {
       document.getElementById('btnClaim').disabled = disabled;
       document.getElementById('btnSkip').disabled = disabled;
+      document.querySelectorAll('.btn-toggle').forEach(b => b.disabled = disabled);
     }
   </script>
 </body>
