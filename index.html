@@ -180,12 +180,14 @@
       if (!silent) showLoading(true);
       try {
         const res = await fetch(API_URL);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
+        if (data.error) throw new Error(data.error);
         renderUI(data);
         updateClock();
       } catch (err) {
         console.error(err);
-        document.getElementById('lastUpdate').innerText = 'เชื่อมต่อฐานข้อมูลไม่สำเร็จ';
+        document.getElementById('lastUpdate').innerText = 'เชื่อมต่อฐานข้อมูลไม่สำเร็จ: ' + err.message;
       } finally {
         if (!silent) showLoading(false);
       }
@@ -214,7 +216,7 @@
           alert('เกิดข้อผิดพลาด: ' + result.message);
         }
       } catch (err) {
-        alert('ไม่สามารถบันทึกข้อมูลได้ กรุณาลองใหม่');
+        alert('ไม่สามารถบันทึกข้อมูลได้: ' + err.message);
       } finally {
         isProcessing = false;
         showLoading(false);
