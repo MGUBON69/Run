@@ -119,6 +119,7 @@
     .tag-pause { color: #b45309; font-weight: 600; }
 
     .footer-actions { text-align: center; margin-top: 20px; }
+    .auto-reset-note { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
     .btn-reset { background: transparent; color: var(--muted); font-size: 0.8rem; text-decoration: underline; padding: 6px; }
 
     .loading {
@@ -162,11 +163,12 @@
   </div>
 
   <div class="footer-actions">
-    <button class="btn-reset" onclick="confirmReset()">รีเซ็ตยอดรับลูกค้าประจำวัน (เริ่มวันใหม่)</button>
+    <div class="auto-reset-note" id="autoResetStatus">ระบบรีเซ็ตยอดอัตโนมัติทุกวันเมื่อเริ่มวันใหม่</div>
+    <button class="btn-reset" onclick="confirmReset()">รีเซ็ตยอดรับลูกค้าทันที (บังคับเริ่มวันใหม่)</button>
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbybE4Sevlj1LtXnpkHV-48-RS4LgEiBPd-YExJzi4I7CvGJjawpxTeLpNXb2kBLO6ln1w/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwFCjtnhYb1Pa9Qd4Bj-Xjhdg9tzuImj63N3Qe4G6DYm0tZlbH9ovx9fmPUkwe9zZlh8w/exec';
     let isProcessing = false;
 
     window.onload = () => {
@@ -234,7 +236,7 @@
     }
 
     function confirmReset() {
-      if (confirm('ยืนยันการรีเซ็ตยอดรับลูกค้าวันนี้ของทุกคนเป็น 0 และเปิดคิวใหม่ใช่หรือไม่?')) {
+      if (confirm('ปกติระบบจะรีเซ็ตอัตโนมัติเมื่อเริ่มวันใหม่ ต้องการบังคับรีเซ็ตยอดวันนี้เป็น 0 ทันทีใช่หรือไม่?')) {
         handleAction('reset');
       }
     }
@@ -242,6 +244,11 @@
     function renderUI(data) {
       const queue = data.queue || [];
       const logs = data.logs || [];
+
+      if (data.resetDate) {
+        document.getElementById('autoResetStatus').innerText =
+          `รีเซ็ตอัตโนมัติทุกวันเมื่อเริ่มวันใหม่ (รอบล่าสุด: ${data.resetDate})`;
+      }
 
       const activePerson = queue.find(p => p.status === 'active');
       if (activePerson) {
